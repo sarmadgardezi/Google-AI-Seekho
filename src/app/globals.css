@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  /* Google AI Studio Inspired Light Theme */
+  --background: #ffffff;
+  --foreground: #202124; /* Google's dark gray for text */
+  --primary: #1a73e8;    /* Google Blue */
+  --primary-hover: #1765cc;
+  --border: #dadce0;
+  --card-bg: #ffffff;
+  --surface: #f8f9fa;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* We ensure the light theme is dominant as requested */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Even in dark mode systems, we keep it white as per user request for AI Studio feel */
+    --background: #ffffff;
+    --foreground: #202124;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+a, button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.boxed-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
